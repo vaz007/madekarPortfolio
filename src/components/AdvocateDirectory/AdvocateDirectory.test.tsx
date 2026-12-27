@@ -22,7 +22,7 @@ test('opens a summary, moves focus to it, and Close summary returns focus', () =
   expect(within(item).getByText('[CONFIRMED PRACTICE AREAS]')).toBeInTheDocument();
   expect(within(item).getByText('Areas of practice')).toBeInTheDocument();
   expect(within(item).getByText('[QUALIFICATIONS]')).toBeInTheDocument();
-  expect(screen.getAllByText('Portrait: Devika Madekar')).toHaveLength(1);
+  expect(screen.getAllByRole('img', { name: 'Devika Madekar' })).toHaveLength(1);
   fireEvent.click(screen.getByRole('button', { name: 'Close summary' }));
   expect(screen.queryByText('[QUALIFICATIONS]')).not.toBeInTheDocument();
   expect(buttons()[1]).toHaveFocus();

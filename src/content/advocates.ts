@@ -20,7 +20,7 @@ const advocate = (slug: string, name: string): Advocate => ({
 
 export const advocates: Advocate[] = [
   advocate('mukund-madekar', 'Mukund Madekar'),
-  { ...advocate('devika-madekar', 'Devika Madekar'), otherRoles: [{ status: 'proposed', title: 'Co-founder, IndyLaw' }] },
+  { ...advocate('devika-madekar', 'Devika Madekar'), portrait: { src: '/images/devika-madekar.png', alt: 'Devika Madekar', source: 'Supplied by the project owner' }, otherRoles: [{ status: 'proposed', title: 'Co-founder, IndyLaw' }] },
 ];
 
 /** Shown in the list summary (copy deck, "Advocate summary, open"). */

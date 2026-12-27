@@ -17,10 +17,9 @@ test.describe('home', () => {
     }
   });
 
-  test('shows the walking advocate and no motion buttons', async ({ page }) => {
+  test('shows the portrait of Devika Madekar and no motion buttons', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.walk svg')).toBeVisible();
-    await expect(page.getByText('Justice served.')).toHaveCSS('opacity', '1', { timeout: 20_000 });
+    await expect(page.getByRole('img', { name: 'Devika Madekar' })).toBeVisible();
     await expect(page.getByRole('button', { name: /motion/i })).toHaveCount(0);
   });
 });

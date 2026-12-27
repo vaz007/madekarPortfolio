@@ -252,21 +252,6 @@
 .burger { flex: none; }
 @media (max-width: 359px) { .wm { font-size: 19px; } }
 
-/* The advocate's walk is posed in script (components/Hero/walk.ts); this only places the layers. */
-.hero-arcade { --door-x: 69.2%; }
-.hcanvas { transform-origin: var(--door-x) 60%; transform: scale(1.2); }
-.walk { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.walk svg { position: absolute; left: 0; top: 0; height: clamp(230px, 46%, 390px); aspect-ratio: 200 / 500; overflow: visible; transform-origin: 50% 97.2%; opacity: 0; }
-.wk-glow { position: absolute; left: var(--door-x); top: 56%; width: 76vmin; height: 76vmin; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(255,236,196,.42), rgba(255,236,196,0) 66%); opacity: 0; }
-.wk-verdict { position: absolute; z-index: 1; left: var(--door-x); top: 13%; translate: -50% 0; white-space: nowrap; font-family: var(--font-caslon), serif; font-size: clamp(34px, 4.2vw, 64px); letter-spacing: .01em; color: #F9F8F5; text-shadow: 0 2px 24px rgba(6,14,28,.9); opacity: 0; }
-@media (max-width: 699px) {
-  .hero-arcade { --door-x: 64%; }
-  .hcopy { padding-bottom: 282px; }
-  .walk svg { height: 210px; }
-  .wk-verdict { top: auto; bottom: 214px; left: 50%; font-size: 32px; }
-  .wk-glow { top: auto; bottom: -30vmin; }
-}
-
 /* Space for the globe is reserved so the page does not jump when it loads. */
 .globe-box { position: relative; min-height: calc(clamp(360px, 46vw, 660px) + 44px); }
 .globe-still { position: absolute; inset: 0 0 44px; }

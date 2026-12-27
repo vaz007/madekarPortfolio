@@ -12,7 +12,7 @@ export function HeroScene() {
     void loadMK().then((mk) => {
       const node = canvas.current;
       if (dead || !mk || !node?.parentElement) return;
-      // One still drawing: the only movement is the view walking forward with the advocate (CSS).
+      // One still drawing of the corridor.
       const scene = mk.arcade(node, { host: node.parentElement, still: true });
       scene.pause(true);
       destroy = () => scene.destroy();
