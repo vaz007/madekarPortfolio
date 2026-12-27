@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "lib": ["dom", "dom.iterable", "es2022"], "strict": true, "noEmit": true,
+    "noUncheckedIndexedAccess": true, "module": "esnext", "moduleResolution": "bundler", "jsx": "react-jsx",
+    "resolveJsonModule": true, "isolatedModules": true, "esModuleInterop": true, "skipLibCheck": true,
+    "incremental": true, "allowJs": false, "types": ["vitest/globals", "node"],
+    "plugins": [{ "name": "next" }], "paths": { "@/*": ["./src/*"] }
+  },
+  "include": ["next-env.d.ts", "src/**/*", "e2e/**/*", "*.ts", ".next/types/**/*.ts", ".next/dev/types/**/*.ts", ".next-review/types/**/*.ts", ".next-review/dev/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}

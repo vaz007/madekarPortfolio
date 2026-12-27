@@ -1,0 +1,46 @@
+{
+  "name": "madekar-website",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "SITE_MODE=review next dev",
+    "build": "next build && node scripts/publish-gate.mjs",
+    "build:review": "SITE_MODE=review next build",
+    "build:review:all": "SITE_MODE=review REVIEW_FLAGS=all next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "start:review": "SITE_MODE=review next start -H 127.0.0.1",
+    "build:review:content": "SITE_MODE=review REVIEW_FLAGS=nationwideContent,heritageTimeline,practiceDescriptions next build",
+    "build:vercel": "SITE_MODE=review REVIEW_FLAGS=nationwideContent,heritageTimeline,practiceDescriptions next build"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
