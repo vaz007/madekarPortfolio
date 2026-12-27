@@ -1,113 +1,125 @@
-/** An original miniature: a woman advocate in coat, bands and saree. Decorative; CSS drives the walk. */
+'use client';
+
+import { useEffect, useRef } from 'react';
+import { figure } from './figure';
+import { DURATION, frameAt } from './walk';
+
 /** Closing line of the sequence. */
 const VERDICT = 'Justice served.';
 
-function Leg({ side }: { side: 'near' | 'far' }) {
-  return (
-    <g className={`wk-leg wk-${side}`}>
-      <path d="M52 150h18l-2 52h-14z" fill={side === 'near' ? '#2A3D58' : '#1D2C43'} />
-      <path d="M52 200h17c9 1 16 5 16 11H52z" fill="#0A1220" />
-    </g>
-  );
-}
+const SKIN = '#A9765A';
+const PATHS = ['farSleeve', 'farHand', 'farShoe', 'nearShoe', 'saree', 'pleats', 'border', 'gown', 'folds', 'rim', 'chest', 'bands', 'nearSleeve', 'nearHand'] as const;
+type PathName = (typeof PATHS)[number];
 
-function Arm({ side }: { side: 'near' | 'far' }) {
-  const coat = side === 'near' ? '#1B2638' : '#0E1727';
-  return (
-    <g className={`wk-arm wk-${side}`}>
-      <path d="M53 90c8-5 17-1 17 8l2 42c0 8-14 9-15 1l-5-38z" fill={coat} />
-      <circle cx="65" cy="146" r="7.5" fill="#B9825F" />
-    </g>
-  );
-}
+const STYLE: Record<PathName, React.SVGProps<SVGPathElement>> = {
+  farSleeve: { fill: '#0B111D' },
+  farHand: { fill: '#8A5E47' },
+  farShoe: { fill: '#05080F' },
+  nearShoe: { fill: '#080C15' },
+  saree: { fill: 'url(#wk-saree)' },
+  pleats: { fill: 'none', stroke: '#B7AE9B', strokeWidth: 1.1, opacity: 0.8 },
+  border: { fill: 'none', stroke: '#A58B61', strokeWidth: 4 },
+  gown: { fill: 'url(#wk-gown)' },
+  folds: { fill: 'none', stroke: '#05080F', strokeWidth: 2.2, strokeLinecap: 'round', opacity: 0.85 },
+  rim: { fill: 'none', stroke: '#D8C191', strokeWidth: 1.1, opacity: 0.55 },
+  chest: { fill: '#05080F' },
+  bands: { fill: '#F4F2EC' },
+  nearSleeve: { fill: 'url(#wk-sleeve)', stroke: '#2C3A52', strokeWidth: 0.8 },
+  nearHand: { fill: SKIN },
+};
 
-const SKIN = '#C8926C';
-
-/** Seen from behind, walking away towards the lit doorway. */
-function BackView() {
-  return (
-    <g className="wk-view wk-back">
-      <path className="wk-step wk-near" d="M46 190h13v22c0 5-13 5-13 0z" fill="#0A1220" />
-      <path className="wk-step wk-far" d="M66 190h13v22c0 5-13 5-13 0z" fill="#0A1220" />
-      <g className="wk-body">
-        <path d="M42 126h40l9 68c-18 7-40 7-58 0z" fill="#E9E2D2" />
-        <path d="M34 193c18 7 38 7 56 0" stroke="#A58B61" strokeWidth="4" fill="none" />
-        <path d="M40 88c14-10 30-10 44 0l8 66c-20 8-40 8-60 0z" fill="#16202F" />
-        <path d="M40 94l-8 46c0 8 11 9 13 1l5-40zM84 94l8 46c0 8-11 9-13 1l-5-40z" fill="#1B2638" />
-        <path d="M62 92v62" stroke="#0E1727" strokeWidth="2" />
-        <circle cx="62" cy="54" r="31" fill="#1F1614" />
-        <circle cx="62" cy="70" r="14" fill="#171110" />
-        <path d="M42 34c10-11 28-13 40-2" stroke="#4A3830" strokeWidth="3" fill="none" strokeLinecap="round" />
-      </g>
-    </g>
-  );
-}
-
-/** Facing the visitor in the light, file held high. */
-function WinView() {
-  return (
-    <g className="wk-view wk-win">
-      <path d="M46 190h13v22H43c0-6 3-9 3-9zM66 190h13v13s3 3 3 9H66z" fill="#0A1220" />
-      <path d="M42 126h40l9 68c-18 7-40 7-58 0z" fill="#E9E2D2" />
-      <path d="M62 130v66M76 132l4 60" stroke="#A58B61" strokeWidth="1.6" fill="none" />
-      <path d="M40 88c14-10 30-10 44 0l8 66c-20 8-40 8-60 0z" fill="#16202F" />
-      <path d="M55 82h14l-4 26h-6z" fill="#FFFFFF" />
-      <path d="M40 94l-10 44c0 8 11 10 13 2l7-38z" fill="#1B2638" />
-      <circle cx="36" cy="144" r="7.5" fill="#B9825F" />
-      <path d="M80 92l26-46c5-7 15-2 11 6L92 108z" fill="#1B2638" />
-      <circle cx="113" cy="44" r="8" fill="#B9825F" />
-      <g transform="rotate(14 116 22)">
-        <rect x="102" y="4" width="28" height="36" rx="2" fill="#8C3B32" />
-        <path d="M108 16h16M108 23h12" stroke="#E9E2D2" strokeWidth="2.5" />
-      </g>
-      <circle cx="62" cy="52" r="31" fill={SKIN} />
-      <path d="M31 56C28 24 50 16 62 18c22 0 34 16 31 40-10-4-20-12-28-24-8 14-20 20-34 22z" fill="#1F1614" />
-      <path d="M45 56q5-6 10 0M69 56q5-6 10 0" stroke="#171110" strokeWidth="3" fill="none" strokeLinecap="round" />
-      <path d="M51 67q11 13 22 0z" fill="#7A3F33" />
-    </g>
-  );
-}
-
+/** A senior woman advocate in gown and bands, posed frame by frame. Decorative. */
 export function WalkingAdvocate() {
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const box = root.current;
+    const svg = box?.querySelector('svg');
+    const verdict = box?.querySelector<HTMLElement>('.wk-verdict');
+    const glow = box?.querySelector<HTMLElement>('.wk-glow');
+    if (!box || !svg || !verdict || !glow) return;
+    const camera = box.parentElement?.querySelector<HTMLElement>('.hcanvas') ?? null;
+    const part = (name: string) => svg.querySelector(`[data-part="${name}"]`)!;
+    const narrow = window.matchMedia('(max-width: 699px)').matches;
+
+    const draw = (t: number) => {
+      const frame = frameAt(t, narrow);
+      const pose = figure(frame);
+      const paths: Record<PathName, string> = {
+        ...pose, farSleeve: pose.far.sleeve, farHand: pose.far.hand, nearSleeve: pose.near.sleeve, nearHand: pose.near.hand,
+      };
+      PATHS.forEach((name) => part(name).setAttribute('d', paths[name]));
+      const { x, y, side, front } = pose.head;
+      part('head').setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+      part('bun').setAttribute('cx', (-20 * side).toFixed(1));
+      part('face').setAttribute('transform', `translate(${(9 * side).toFixed(1)} 0) scale(${(1 - side * 0.3).toFixed(2)} 1)`);
+      part('hairline').setAttribute('transform', `translate(${(-5 * side).toFixed(1)} 0)`);
+      part('nose').setAttribute('opacity', side.toFixed(2));
+      part('lensB').setAttribute('opacity', Math.min(1, front * 2).toFixed(2));
+      part('shadow').setAttribute('rx', pose.shadowWidth.toFixed(1));
+      svg.style.transform = `translate(${(frame.x * box.clientWidth - svg.clientWidth / 2).toFixed(1)}px, ${(frame.y * box.clientHeight - svg.clientHeight * 0.972).toFixed(1)}px) scale(${frame.scale.toFixed(3)})`;
+      svg.style.opacity = String(frame.opacity);
+      if (camera) camera.style.transform = `scale(${frame.camera.toFixed(4)})`;
+      verdict.style.opacity = String(frame.verdict);
+      verdict.style.transform = `translateY(${((1 - frame.verdict) * 12).toFixed(1)}px)`;
+      glow.style.opacity = String(frame.verdict * 0.8);
+    };
+
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let id = 0;
+    let start: number | undefined;
+    const tick = (now: number) => {
+      start ??= now;
+      const t = Math.min(DURATION, (now - start) / 1000);
+      draw(t);
+      if (t < DURATION) id = requestAnimationFrame(tick);
+    };
+    const settle = () => draw(DURATION);
+    if (still) {
+      settle();
+      if (camera) camera.style.transform = 'none';
+    } else id = requestAnimationFrame(tick);
+    const resize = () => { if (still || (start !== undefined && performance.now() - start > DURATION * 1000)) settle(); };
+    window.addEventListener('resize', resize);
+    return () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
+
   return (
-    <div className="walk" aria-hidden="true">
+    <div ref={root} className="walk" aria-hidden="true">
       <p className="wk-verdict">{VERDICT}</p>
       <div className="wk-glow" />
-      <div className="wk-track">
-        <svg viewBox="0 0 130 230" focusable="false">
-          <g className="wk-view wk-side">
-          <ellipse cx="62" cy="214" rx="40" ry="6" fill="#050C18" opacity=".55" />
-        <path d="M46 212L-58 228h62l66-15z" fill="#050C18" opacity=".32" />
-        <g className="wk-body">
-          <Arm side="far" />
-          <Leg side="far" />
-          <Leg side="near" />
-          <path d="M42 126h38l9 66c-16 7-38 8-55 1z" fill="#E9E2D2" />
-          <path d="M62 128l-6 66M74 130l4 63" stroke="#A58B61" strokeWidth="1.6" fill="none" />
-          <path d="M34 193c17 7 39 6 55-1" stroke="#A58B61" strokeWidth="4" fill="none" />
-          <path d="M42 86c12-9 27-9 37 0l8 62c-18 9-37 9-52 0z" fill="#16202F" />
-          <path d="M66 84l12 5-7 22z" fill="#F9F8F5" />
-          <path d="M71 96l-4 24h6l2-23 3 22h6l-7-24z" fill="#FFFFFF" />
-          <g className="wk-head">
-            <circle cx="36" cy="55" r="15" fill="#171110" />
-            <circle cx="62" cy="52" r="31" fill="#C8926C" />
-            <path d="M31 57C27 24 51 14 70 18c17 4 26 17 24 31-12-1-24-7-31-17-4 13-14 21-25 24l-1 17z" fill="#1F1614" />
-            <path d="M40 30c8-9 22-12 33-8" stroke="#4A3830" strokeWidth="3" fill="none" strokeLinecap="round" />
-            <ellipse cx="75" cy="55" rx="3.2" ry="4.2" fill="#171110" />
-            <ellipse cx="89" cy="54" rx="2.4" ry="3.8" fill="#171110" />
-            <circle cx="76" cy="53.5" r="1.1" fill="#FFF" />
-            <path d="M78 68c4 3 8 2 11-1" stroke="#7A3F33" strokeWidth="2" fill="none" strokeLinecap="round" />
-            <circle cx="46" cy="64" r="2.6" fill="#D9C6A3" />
+      <svg viewBox="0 0 200 500" focusable="false">
+        <defs>
+          <linearGradient id="wk-gown" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#0C1220" /><stop offset=".55" stopColor="#151F31" /><stop offset="1" stopColor="#25324A" />
+          </linearGradient>
+          <linearGradient id="wk-sleeve" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#0E1524" /><stop offset="1" stopColor="#202D43" />
+          </linearGradient>
+          <linearGradient id="wk-saree" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#C9C1B0" /><stop offset=".6" stopColor="#EDE8DC" /><stop offset="1" stopColor="#FBF7EC" />
+          </linearGradient>
+        </defs>
+        <ellipse data-part="shadow" cx="100" cy="486" rx="52" ry="7" fill="#040914" opacity=".5" />
+        {PATHS.slice(0, 12).map((name) => <path key={name} data-part={name} {...STYLE[name]} />)}
+        <g data-part="head">
+          <circle data-part="bun" cx="0" cy="12" r="17" fill="#100C0C" />
+          <path d="M-9 22h18v22q-9 7 -18 0z" fill="#8A5E47" />
+          <ellipse cx="0" cy="0" rx="23" ry="29" fill={SKIN} />
+          <path data-part="nose" d="M21 -3q10 9 0 12z" fill={SKIN} />
+          <path data-part="hairline" d="M-25 8C-30 -24 -14 -35 2 -34C20 -33 29 -20 26 3C20 -6 16 -14 10 -20C2 -10 -10 -6 -19 -5C-20 2 -21 10 -18 20C-22 18 -24 14 -25 8z" fill="#171112" />
+          <path d="M-14 -28Q0 -36 17 -27" fill="none" stroke="#8D8884" strokeWidth="1.4" strokeLinecap="round" />
+          <g data-part="face" fill="none" stroke="#2A1C18" strokeWidth="1.3" strokeLinecap="round">
+            <rect x="-15" y="-6" width="12" height="8" rx="3" />
+            <g data-part="lensB"><rect x="4" y="-6" width="12" height="8" rx="3" /><path d="M-3 -3q3.500 -2 7 0" /></g>
+            <path d="M-5 16q6 2.500 11 0" strokeWidth="1.8" stroke="#6E3D34" />
           </g>
-          <path d="M44 112l30-6 6 30-30 7z" fill="#8C3B32" />
-          <path d="M49 116l27-5" stroke="#E9E2D2" strokeWidth="2.5" />
-          <Arm side="near" />
         </g>
-</g>
-          <BackView />
-          <WinView />
-        </svg>
-      </div>
+        {PATHS.slice(12).map((name) => <path key={name} data-part={name} {...STYLE[name]} />)}
+      </svg>
     </div>
   );
 }

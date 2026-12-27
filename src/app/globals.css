@@ -252,53 +252,22 @@
 .burger { flex: none; }
 @media (max-width: 359px) { .wm { font-size: 19px; } }
 
-/* The advocate's walk, once: across the floor, away down the chambers, then the closing scene.
-   --door-x / --door-y is where the doorway floor sits; the view moves towards it with her. */
-.hero-arcade { --door-x: 69.2%; --door-y: 65%; --walk-time: 16s; }
-.hcanvas { transform-origin: var(--door-x) 60%; animation: cam-forward var(--walk-time) ease-in-out forwards; }
-@keyframes cam-forward { 0%, 40% { transform: scale(1); } 82%, 100% { transform: scale(1.34); } }
+/* The advocate's walk is posed in script (components/Hero/walk.ts); this only places the layers. */
+.hero-arcade { --door-x: 69.2%; }
+.hcanvas { transform-origin: var(--door-x) 60%; transform: scale(1.2); }
 .walk { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.wk-track { position: absolute; inset: 0; animation: wk-path var(--walk-time) linear forwards; }
-@keyframes wk-path {
-  0% { transform: translate(46%, -3%); opacity: 0; }
-  4% { opacity: 1; }
-  40% { transform: translate(79%, -3%); }
-  46% { transform: translate(76%, -7%); }
-  82%, 100% { transform: translate(69.2%, -32%); opacity: 1; }
-}
-.walk svg { position: absolute; left: 0; bottom: 0; height: clamp(150px, 30%, 250px); aspect-ratio: 130 / 230; overflow: visible; transform-origin: 50% 93%; translate: -50% 6%; animation: wk-depth var(--walk-time) ease-in-out forwards; }
-@keyframes wk-depth { 0%, 42% { transform: scale(1); } 82% { transform: scale(.56); } 86%, 100% { transform: scale(.82); } }
-.wk-view { animation-duration: var(--walk-time); animation-timing-function: step-end; animation-fill-mode: forwards; }
-.wk-side { animation-name: wk-show-side; }
-.wk-back { opacity: 0; animation-name: wk-show-back; }
-.wk-win { opacity: 0; animation-name: wk-show-win; }
-@keyframes wk-show-side { 0% { opacity: 1; } 43%, 100% { opacity: 0; } }
-@keyframes wk-show-back { 0% { opacity: 0; } 43% { opacity: 1; } 83%, 100% { opacity: 0; } }
-@keyframes wk-show-win { 0% { opacity: 0; } 83%, 100% { opacity: 1; } }
-.wk-leg { transform-origin: 61px 150px; animation: wk-swing .9s ease-in-out infinite alternate; }
-.wk-arm { transform-origin: 61px 96px; animation: wk-swing .9s ease-in-out infinite alternate; }
-.wk-leg.wk-far, .wk-arm.wk-near { animation-direction: alternate-reverse; }
-@keyframes wk-swing { from { transform: rotate(20deg); } to { transform: rotate(-20deg); } }
-.wk-body { animation: wk-bob .45s ease-in-out 30 alternate; }
-@keyframes wk-bob { to { transform: translateY(-4px); } }
-.wk-step { animation: wk-step .45s ease-in-out 30 alternate; }
-.wk-step.wk-far { animation-direction: alternate-reverse; }
-@keyframes wk-step { to { transform: translateY(-10px); } }
-.wk-glow { position: absolute; left: var(--door-x); top: 52%; width: 70vmin; height: 70vmin; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(255,236,196,.55), rgba(255,236,196,0) 66%); opacity: 0; animation: wk-glow var(--walk-time) ease-out forwards; }
-@keyframes wk-glow { 0%, 80% { opacity: 0; transform: scale(.4); } 90%, 100% { opacity: 1; transform: scale(1); } }
-.wk-verdict { position: absolute; z-index: 1; left: var(--door-x); top: 12%; translate: -50% 0; white-space: nowrap; font-family: var(--font-caslon), serif; font-size: clamp(34px, 4.4vw, 68px); color: #F9F8F5; text-shadow: 0 2px 24px rgba(6,14,28,.9); opacity: 0; animation: wk-verdict var(--walk-time) ease-out forwards; }
-@keyframes wk-verdict { 0%, 84% { opacity: 0; transform: translateY(18px); } 92%, 100% { opacity: 1; transform: none; } }
+.walk svg { position: absolute; left: 0; top: 0; height: clamp(230px, 46%, 390px); aspect-ratio: 200 / 500; overflow: visible; transform-origin: 50% 97.2%; opacity: 0; }
+.wk-glow { position: absolute; left: var(--door-x); top: 56%; width: 76vmin; height: 76vmin; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, rgba(255,236,196,.42), rgba(255,236,196,0) 66%); opacity: 0; }
+.wk-verdict { position: absolute; z-index: 1; left: var(--door-x); top: 13%; translate: -50% 0; white-space: nowrap; font-family: var(--font-caslon), serif; font-size: clamp(34px, 4.2vw, 64px); letter-spacing: .01em; color: #F9F8F5; text-shadow: 0 2px 24px rgba(6,14,28,.9); opacity: 0; }
 @media (max-width: 699px) {
-  .hero-arcade { --door-x: 64%; --door-y: 55%; }
-  .hcopy { padding-bottom: 224px; }
-  .walk svg { height: 150px; }
-  .wk-track { animation-name: wk-path-small; }
-  .wk-verdict { top: auto; bottom: 172px; left: 50%; font-size: 34px; }
-  .wk-glow { top: auto; bottom: -20vmin; }
+  .hero-arcade { --door-x: 64%; }
+  .hcopy { padding-bottom: 282px; }
+  .walk svg { height: 210px; }
+  .wk-verdict { top: auto; bottom: 214px; left: 50%; font-size: 32px; }
+  .wk-glow { top: auto; bottom: -30vmin; }
 }
-/* Phones: the text fills the middle, so she stays on the floor below it. */
-@keyframes wk-path-small { 0% { transform: translate(-6%, -1%); opacity: 0; } 5% { opacity: 1; } 40% { transform: translate(80%, -1%); } 82%, 100% { transform: translate(64%, -2%); opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .walk *, .hcanvas { animation: none !important; }
-  .wk-track { transform: translate(72%, -3%); }
-}
+
+/* Space for the globe is reserved so the page does not jump when it loads. */
+.globe-box { position: relative; min-height: calc(clamp(360px, 46vw, 660px) + 44px); }
+.globe-still { position: absolute; inset: 0 0 44px; }
+.globe-still .cq, .globe-still svg { height: 100%; max-height: 100%; }

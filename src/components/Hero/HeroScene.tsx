@@ -9,18 +9,16 @@ export function HeroScene() {
   useEffect(() => {
     let dead = false;
     let destroy: (() => void) | undefined;
-    let still: ReturnType<typeof setTimeout>;
     void loadMK().then((mk) => {
       const node = canvas.current;
       if (dead || !mk || !node?.parentElement) return;
-      const scene = mk.arcade(node, { host: node.parentElement });
+      // One still drawing: the only movement is the view walking forward with the advocate (CSS).
+      const scene = mk.arcade(node, { host: node.parentElement, still: true });
+      scene.pause(true);
       destroy = () => scene.destroy();
-      // Redrawing the corridor every frame stalls phones, so they keep one still scene.
-      if (window.matchMedia('(max-width: 699px)').matches) still = setTimeout(() => scene.pause(true), 300);
     });
     return () => {
       dead = true;
-      clearTimeout(still);
       destroy?.();
     };
   }, []);
